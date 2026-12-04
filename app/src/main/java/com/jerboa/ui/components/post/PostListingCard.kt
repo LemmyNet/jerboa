@@ -735,6 +735,13 @@ fun PostCommunityAndCreatorBlock(
                 showAvatar = !showCommunityName && showAvatar,
                 modifier = centerMod,
             )
+            if (nsfwCheck(postView)) {
+                DotSpacer(modifier = centerMod)
+                NsfwBadge(
+                    modifier = centerMod,
+                    visible = true,
+                )
+            }
             if (postView.post.featured_local) {
                 DotSpacer(modifier = centerMod)
                 Icon(
@@ -781,19 +788,11 @@ fun PostCommunityAndCreatorBlock(
                 )
             }
         }
-        Row(
+        TimeAgo(
+            published = postView.post.published,
+            updated = postView.post.updated,
             modifier = centerMod,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            NsfwBadge(
-                modifier = Modifier.padding(end = SMALLER_PADDING),
-                visible = nsfwCheck(postView),
-            )
-            TimeAgo(
-                published = postView.post.published,
-                updated = postView.post.updated,
-            )
-        }
+        )
     }
 }
 
