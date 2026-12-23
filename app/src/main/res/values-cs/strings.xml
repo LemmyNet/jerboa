@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="lock_post">Zamknout příspěvek</string>
+    <string name="unlock_post">Odemknout příspěvek</string>
+    <string name="share_post">Sdílet příspěvek</string>
+    <string name="show_upvotes">Ukázat palce nahoru</string>
+    <string name="show_downvotes">Ukázat palce dolů</string>
+</resources>
