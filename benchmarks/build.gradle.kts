@@ -26,13 +26,9 @@ android {
     defaultConfig {
         testInstrumentationRunnerArguments += mapOf("suppressErrors" to "EMULATOR")
         minSdk = 28
-        targetSdk =  36
+        targetSdk = 36
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        // The :app module declares a "version" flavor dimension (fdroid/gplay).
-        // The test module must pick one so Gradle can resolve the :app variant.
-        missingDimensionStrategy("version", "fdroid")
     }
 
     targetProjectPath = ":app"
@@ -50,7 +46,7 @@ android {
     }
 
     buildTypes {
-       register("benchmark") {
+        register("benchmark") {
             isDebuggable = false
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
@@ -78,7 +74,7 @@ androidComponents {
         val artifactsLoader = v.artifacts.getBuiltArtifactsLoader()
         v.instrumentationRunnerArguments.put(
             "targetAppId",
-            v.testedApks.map { artifactsLoader.load(it)?.applicationId ?: "com.jerboa" }
+            v.testedApks.map { artifactsLoader.load(it)?.applicationId ?: "com.jerboa" },
         )
     }
 }

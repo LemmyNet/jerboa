@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
-
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 
@@ -24,7 +23,7 @@ kotlin {
 
 composeCompiler {
     stabilityConfigurationFiles.add(
-        rootProject.layout.projectDirectory.file("compose_compiler_config.conf")
+        rootProject.layout.projectDirectory.file("compose_compiler_config.conf"),
     )
     if (providers.gradleProperty("enableComposeCompilerReports").orNull == "true") {
         reportsDestination = layout.buildDirectory.dir("compose_compiler")
@@ -46,18 +45,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
-        }
-    }
-
-    flavorDimensions += "version"
-    productFlavors {
-        create("fdroid") {
-            dimension = "version"
-            versionNameSuffix = "-fdroid"
-        }
-        create("gplay") {
-            dimension = "version"
-            versionNameSuffix = "-gplay"
         }
     }
 

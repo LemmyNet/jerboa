@@ -163,21 +163,18 @@ fun AboutScreen(
                             openLink(JERBOA_MATRIX_CHAT)
                         },
                     )
-                    // Only include donation text in f-droid
-                    if (BuildConfig.FLAVOR == "fdroid") {
-                        Preference(
-                            title = { Text(stringResource(R.string.settings_about_donate_to_jerboa_development)) },
-                            icon = {
-                                Icon(
-                                    imageVector = Icons.Outlined.AttachMoney,
-                                    contentDescription = null,
-                                )
-                            },
-                            onClick = {
-                                openLink(DONATE_LINK)
-                            },
-                        )
-                    }
+                    Preference(
+                        title = { Text(stringResource(R.string.settings_about_donate_to_jerboa_development)) },
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Outlined.AttachMoney,
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = {
+                            openLink(DONATE_LINK)
+                        },
+                    )
                     PreferenceCategory(
                         title = { Text(stringResource(R.string.about_social)) },
                     )
