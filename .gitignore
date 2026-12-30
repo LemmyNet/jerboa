@@ -14,4 +14,4 @@ local.properties
 .settings
 .classpath
 .kotlin
-./scripts/build.sh
+/scripts/build.sh
