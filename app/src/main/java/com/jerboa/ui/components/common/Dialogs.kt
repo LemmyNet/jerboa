@@ -69,11 +69,7 @@ fun ShowChangelog(
     val scrollState = rememberScrollState()
 
     // Only include donation text in f-droid
-    val markdown = if (BuildConfig.FLAVOR == "gplay") {
-        changelogMarkdown
-    } else {
-        CHANGELOG_DONATION_MARKDOWN + changelogMarkdown
-    }
+    val markdown = CHANGELOG_DONATION_MARKDOWN + changelogMarkdown
 
     AlertDialog(
         text = {

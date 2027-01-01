@@ -78,23 +78,20 @@ fun ShowAppStartupDialogs(
         }
 
         DialogType.Donation -> {
-            // Only include donation text in f-droid
-            if (BuildConfig.FLAVOR == "fdroid") {
-                val uriHandler = LocalUriHandler.current
-                DonationNotificationDialog(
-                    onClick = {
-                        uriHandler.openUri(DONATE_LINK)
-                        markDonationNotificationShown(scope = scope) {
-                            activeDialog = null
-                        }
-                    },
-                    onDismiss = {
-                        markDonationNotificationShown(scope = scope) {
-                            activeDialog = null
-                        }
-                    },
-                )
-            }
+            val uriHandler = LocalUriHandler.current
+            DonationNotificationDialog(
+                onClick = {
+                    uriHandler.openUri(DONATE_LINK)
+                    markDonationNotificationShown(scope = scope) {
+                        activeDialog = null
+                    }
+                },
+                onDismiss = {
+                    markDonationNotificationShown(scope = scope) {
+                        activeDialog = null
+                    }
+                },
+            )
         }
 
         null -> {} // No dialog
