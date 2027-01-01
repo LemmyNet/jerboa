@@ -158,7 +158,7 @@ dependencies {
 
     // Media3 for video playback
     implementation("androidx.media3:media3-exoplayer:1.11.2")
-    implementation("androidx.media3:media3-ui:1.10.1")
+    implementation("androidx.media3:media3-ui:1.11.2")
     implementation("androidx.media3:media3-common:1.11.2")
     implementation("androidx.media3:media3-exoplayer-hls:1.10.1")
     implementation("androidx.media3:media3-exoplayer-dash:1.11.2")
